@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Saif Group Projects — Peshawar</title>
+
+<!-- Leaflet (open-source map engine, no API key required) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="frame">
+
+    <!-- MAP -->
+    <div class="map-pane">
+      <div class="map-kicker">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="10" r="3"/><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z"/></svg>
+        Peshawar, Khyber Pakhtunkhwa
+      </div>
+      <div id="map"></div>
+    </div>
+
+    <!-- SIDE PANEL -->
+    <aside class="panel">
+      <div class="panel-eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M16 4v5"/></svg>
+        Saif Group &middot; Peshawar
+      </div>
+      <h1>Nine project locations</h1>
+      <p class="panel-sub">Click any project to zoom to it and get directions. Pins are placed on real streets from surveyed coordinates.</p>
+
+      <ol class="stops" id="stopsList">
+        <!-- populated by script.js -->
+      </ol>
+    </aside>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+:root{
+  /* Blueprint palette: dark navy map + gold route/pins + cream ledger panel */
+  --ink-900:#0b2420;
+  --ink-800:#102e29;
+  --gold:#c9a24c;
+  --gold-soft:#e3c47d;
+  --cream:#f4efe3;
+  --paper-ink:#1c2420;
+  --paper-ink-soft:#5c6a62;
+  --paper-rule: rgba(28,36,32,0.14);
+  --font-head:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;
+  --font-body:'Inter',ui-sans-serif,system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  height:100%;
+  background: var(--ink-900);
+  font-family: var(--font-body);
+}
+
+.frame{
+  display:flex;
+  flex-wrap:wrap;
+  height:100%;
+  min-height:600px;
+}
+
+/* ---------- MAP PANE ---------- */
+
+.map-pane{
+  flex:1 1 640px;
+  min-width:320px;
+  position:relative;
+  background: var(--ink-900);
+  padding: 18px 18px 0;
+  display:flex;
+  flex-direction:column;
+}
+
+.map-kicker{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family: var(--font-head);
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color: var(--gold-soft);
+  margin-bottom:10px;
+}
+.map-kicker svg{width:14px;height:14px;flex:none}
+
+#map{
+  flex:1 1 auto;
+  min-height:420px;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid rgba(223,210,178,0.18);
+  margin-bottom:18px;
+  background: var(--ink-800);
+}
+#map.leaflet-container{
+  touch-action: none;
+  cursor: grab;
+}
+#map.leaflet-container:active{
+  cursor: grabbing;
+}
+#map .leaflet-container img{
+  max-width: none !important;
+  pointer-events: none !important;
+}
+
+/* Recolor the plain OpenStreetMap tiles into the dark blueprint palette.
+  Only the tile images are filtered — markers, popups and the route line
+   live in separate panes, so they keep their real gold/cream colors. */
+#map .leaflet-tile-pane{
+  filter: invert(100%) hue-rotate(185deg) brightness(94%) contrast(90%) saturate(130%);
+}
+
+/* Leaflet attribution styled to blend with the dark theme */
+.leaflet-control-attribution{
+  background: rgba(11,36,32,0.75) !important;
+  color: rgba(223,210,178,0.6) !important;
+  font-size:10px !important;
+}
+.leaflet-control-attribution a{ color: var(--gold-soft) !important; }
+.leaflet-control-zoom a{
+  background: var(--ink-800) !important;
+  color: var(--cream) !important;
+  border-color: rgba(223,210,178,0.25) !important;
+}
+
+/* ---------- MARKERS ---------- */
+
+.pin-badge{
+  width:30px;height:30px;
+  border-radius:50%;
+  background: var(--ink-900);
+  border:2.5px solid var(--gold);
+  color: var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  font-family: var(--font-head);
+  font-weight:700;
+  font-size:14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  transition: transform .15s ease, background .15s ease;
+}
+.pin-badge.active{
+  background: var(--gold);
+  color: var(--ink-900);
+  border-color: var(--cream);
+  transform: scale(1.15);
+}
+
+.leaflet-popup-content-wrapper{
+  background: var(--cream);
+  color: var(--paper-ink);
+  border-radius:10px;
+}
+.popup-thumb{
+  display:block;
+  width:100%;
+  height:70px;
+  object-fit:cover;
+  border-radius:8px;
+  margin-bottom:8px;
+}
+.popup-thumb-empty{
+  background: repeating-linear-gradient(45deg, rgba(28,36,32,0.08) 0 6px, transparent 6px 12px);
+  border:1px dashed rgba(28,36,32,0.25);
+}
+.leaflet-popup-content{
+  margin: 14px 16px !important;
+  min-width: 200px;
+}
+
+.leaflet-popup-tip{ background: var(--cream); }
+.popup-title{
+  font-family: var(--font-head);
+  font-weight:700;
+  font-size:14px;
+  margin-bottom:4px;
+}
+.popup-geo{
+  font-family: var(--font-mono);
+  font-size:10.5px;
+  color: var(--paper-ink-soft);
+}
+.popup-link{
+  display:inline-block;
+  margin-top:8px;
+  font-family: var(--font-head);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color: var(--ink-900);
+  text-decoration:none;
+  border-bottom:1.5px solid var(--gold);
+  padding-bottom:1px;
+}
+
+/* ---------- SIDE PANEL ---------- */
+
+.panel{
+  flex:0 0 380px;
+  min-width:300px;
+  background: var(--cream);
+  color: var(--paper-ink);
+  padding: 30px 28px 26px;
+  position:relative;
+  overflow-y:auto;
+}
+.panel::before{
+  content:"";
+  position:absolute; inset:0 auto 0 0;
+  width:6px;
+  background: linear-gradient(var(--gold), var(--gold-soft));
+}
+
+.panel-eyebrow{
+  font-family: var(--font-head);
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color: var(--paper-ink-soft);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.panel-eyebrow svg{width:13px;height:13px}
+
+h1{
+  font-family: var(--font-head);
+  font-weight:700;
+  font-size: clamp(26px, 3vw, 32px);
+  margin: 6px 0 2px;
+  letter-spacing:-0.01em;
+}
+
+.panel-sub{
+  font-size:13px;
+  color: var(--paper-ink-soft);
+  margin: 0 0 18px;
+  border-bottom:1px solid var(--paper-rule);
+  padding-bottom:16px;
+}
+
+.stops{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+}
+
+.stop{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding: 12px 8px;
+  border-bottom:1px solid var(--paper-rule);
+  border-radius:8px;
+  cursor:pointer;
+  transition: background .15s ease;
+}
+.stop:hover{ background: rgba(201,162,76,0.08); }
+.stop.active{ background: rgba(201,162,76,0.14); }
+.stop:last-child{border-bottom:none}
+
+/* Placeholder thumbnail — drop your own project photo in here.
+  Either set a background-image inline style, or replace this
+  div with an <img src="images/your-photo.jpg"> in script.js
+   (see the PROJECTS array / renderList() function). */
+.thumb{
+  flex:none;
+  width:52px;height:52px;
+  border-radius:8px;
+  background: repeating-linear-gradient(45deg, rgba(28,36,32,0.08) 0 6px, transparent 6px 12px);
+  border:1px dashed rgba(28,36,32,0.25);
+  background-size:cover;
+  background-position:center;
+}
+
+.stop-body{ flex:1 1 auto; min-width:0; }
+
+.stop-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.badge{
+  flex:none;
+  width:24px;height:24px;
+  border-radius:50%;
+  border:1.5px solid var(--paper-ink);
+  display:flex;align-items:center;justify-content:center;
+  font-family: var(--font-head);
+  font-weight:700;
+  font-size:11px;
+}
+.stop.active .badge{
+  background: var(--paper-ink);
+  color: var(--cream);
+  border-color: var(--paper-ink);
+}
+
+.stop-name{
+  font-family: var(--font-head);
+  font-weight:600;
+  font-size:14px;
+  line-height:1.25;
+}
+
+.stop-geo{
+  font-family: var(--font-mono);
+  font-size:10px;
+  color: var(--paper-ink-soft);
+  margin-top:2px;
+}
+
+.stop-actions{
+  margin-top:6px;
+}
+
+.directions-link{
+  font-family: var(--font-head);
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color: var(--paper-ink);
+  text-decoration:none;
+  border-bottom:1.5px solid var(--gold);
+  padding-bottom:1px;
+}
+.directions-link:hover{ color:#000; }
+
+@media (max-width: 760px){
+  .frame{flex-direction:column; height:auto}
+  .panel{flex:1 1 auto}
+  #map{min-height:360px}
+}
